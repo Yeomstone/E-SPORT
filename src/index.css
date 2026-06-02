@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #1E3A8A;
+  --color-brand-light: #0EA5E9;
+  --color-bg-white: #FFFFFF;
+  --color-bg-offwhite: #F8F9FA;
+  --color-text-main: #111827;
+  --color-text-sub: #4B5563;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  --font-display: "GmarketSans", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'GmarketSans';
+    font-weight: 700;
+    font-style: normal;
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  }
+  @font-face {
+    font-family: 'GmarketSans';
+    font-weight: 500;
+    font-style: normal;
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  }
+
+  html {
+    font-size: 16px;
+    transition: font-size 0.3s ease, filter 0.3s ease;
+  }
+  
+  html.a-plus { font-size: 20px; }
+  
+  /* 
+    고대비 모드 (High Contrast) 
+    - 전체를 반전시키되, 이미지/비디오 등 미디어 컨텐츠는 다시 반전시켜 원래 색상을 유지시킴.
+    - tailwind의 기본 필터 클래스(grayscale 등)에 묻히지 않도록 !important 부여
+  */
+  html.high-contrast { filter: invert(1) hue-rotate(180deg); }
+  html.high-contrast img, 
+  html.high-contrast video,
+  html.high-contrast svg { 
+    filter: invert(1) hue-rotate(180deg) !important; 
+  }
+  
+  /* 고대비 모드 시 믹스 블렌드 모드 해제 (배경이나 글자가 기괴하게 타버리는 현상 방지) */
+  html.high-contrast * {
+    mix-blend-mode: normal !important;
+  }
+
+  body {
+    background-color: var(--color-bg-offwhite);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .pure-shadow {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    border: none;
+  }
+
+  .text-display-tight {
+    font-family: var(--font-display);
+    word-break: keep-all;
+    letter-spacing: -0.02em; 
+  }
+
+  .shape-organic-1 { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  .shape-organic-2 { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  .shape-organic-3 { border-radius: 30% 70% 70% 30% / 50% 50% 50% 50%; }
+
+  .snap-container {
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .snap-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-section {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .btn-liquid {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-liquid::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background-color: var(--color-brand-light);
+    border-radius: 40%;
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+  }
+  .btn-liquid:hover::before {
+    transform: translateX(-50%) translateY(-100%) rotate(180deg);
+  }
+}
